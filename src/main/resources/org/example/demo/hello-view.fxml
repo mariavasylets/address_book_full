@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<GridPane alignment="center" hgap="10" stylesheets="@my.css" vgap="10" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="org.example.demo.HelloController">
+<GridPane alignment="center" hgap="10" stylesheets="@my.css" vgap="10" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.demo.HelloController">
 
 <VBox fx:id="scenePane" alignment="CENTER" prefHeight="600.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
@@ -22,17 +22,17 @@
    <children>
       <HBox minHeight="100.0" minWidth="600.0" prefHeight="100.0">
          <children>
-            <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#openNewWindow" prefHeight="40.0" prefWidth="140.0" text="Добавити">
+            <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#onActionButtons" prefHeight="40.0" prefWidth="140.0" text="Добавити">
                <HBox.margin>
                   <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
                </HBox.margin>
             </Button>
-            <Button fx:id="btnEdit" mnemonicParsing="false" prefHeight="40.0" prefWidth="140.0" text="Редагувати ">
+            <Button fx:id="btnEdit" mnemonicParsing="false" onAction="#onActionButtons" prefHeight="40.0" prefWidth="140.0" text="Редагувати ">
                <HBox.margin>
                   <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
                </HBox.margin>
             </Button>
-            <Button fx:id="btnDelete" mnemonicParsing="false" onAction="#new_Alert" prefHeight="40.0" prefWidth="140.0" text="Видалити">
+            <Button fx:id="btnDelete" mnemonicParsing="false" onAction="#onActionButtons" prefHeight="40.0" prefWidth="140.0" text="Видалити">
                <HBox.margin>
                   <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
                </HBox.margin>
@@ -68,7 +68,7 @@
          <children>
             <Label fx:id="labelCount" layoutY="27.0" text="Кількість записів:" />
             <Label fx:id="label" layoutY="55.0" text="" />
-               <Button fx:id="btnOther" layoutX="270.0" layoutY="20.0" mnemonicParsing="false" text="otherLabs" />
+               <Button fx:id="btnOther" layoutX="270.0" layoutY="20.0" mnemonicParsing="false" onAction="#openOtherLabs" text="otherLabs" />
                <Button fx:id="btnExit" layoutX="440.0" layoutY="20.0" mnemonicParsing="false" text="Вихід" />
          </children>
          <VBox.margin>

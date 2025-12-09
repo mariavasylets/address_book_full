@@ -1,11 +1,14 @@
 package org.example.demo;
 
+import javafx.collections.ListChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -36,10 +39,10 @@ public class HelloController implements Initializable {
     private Button btnSearch;
 
     @FXML
-    private TableColumn<?, ?> columPIB;
+    private TableColumn<Person, String> columPIB;
 
     @FXML
-    private TableColumn<?, ?> columPhone;
+    private TableColumn<Person, String> columPhone;
 
     @FXML
     private Label labelCount;
@@ -48,7 +51,7 @@ public class HelloController implements Initializable {
     private VBox scenePane;
 
     @FXML
-    private TableView<?> tableAddressBook;
+    private TableView<Person> tableAddressBook;
 
     @FXML
     private TextField txtSearch;
@@ -56,68 +59,92 @@ public class HelloController implements Initializable {
     @FXML
     private Label label;
 
+    private CollectionAddressBook collectionAddreddBook = new CollectionAddressBook();
+
+    private FXMLLoader editLoader;
+    private EditWindowController editController;
+    private Parent editRoot;
+    private Stage editStage;
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        collectionAddreddBook.getPersonList().addListener((ListChangeListener<Person>) change ->
+                labelCount.setText("Кількість записів: " + collectionAddreddBook.getPersonList().size())
+        );
+
+        columPIB.setCellValueFactory(new PropertyValueFactory<>("PIB"));
+        columPhone.setCellValueFactory(new PropertyValueFactory<>("PHONE"));
+
+        collectionAddreddBook.testData();
+        tableAddressBook.setItems(collectionAddreddBook.getPersonList());
+
+        try {
+            editLoader = new FXMLLoader(HelloApplication.class.getResource("editWindow.fxml"));
+            editRoot = editLoader.load();
+            editController = editLoader.getController();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showDialog() {
+        if (editStage == null) {
+            editStage = new Stage();
+            editStage.initModality(Modality.WINDOW_MODAL);
+            editStage.initOwner(btnAdd.getScene().getWindow());
+            editStage.setScene(new Scene(editRoot));
+            editStage.setResizable(false);
+            editStage.setTitle("Редагування запису");
+        }
+        editStage.showAndWait();
+    }
 
     @FXML
-    public void openNewWindow() {
-        Stage stage = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("editWindow.fxml"));
-        Scene scene = null;
+    void onActionButtons(ActionEvent event) {
+
+        Button clickedButton = (Button) event.getSource();
+
+        switch (clickedButton.getId()) {
+
+            case "btnAdd":
+                editController.setPerson(new Person());
+                showDialog();
+                collectionAddreddBook.add(editController.getPerson());
+                break;
+
+            case "btnEdit":
+                Person selected = tableAddressBook.getSelectionModel().getSelectedItem();
+                if (selected != null) {
+                    editController.setPerson(selected);
+                    showDialog();
+                }
+                break;
+
+            case "btnDelete":
+                Person p = tableAddressBook.getSelectionModel().getSelectedItem();
+                if (p != null) {
+                    collectionAddreddBook.delete(p);
+                }
+                break;
+        }
+    }
+
+    @FXML
+    void openOtherLabs() {
         try {
-            scene = new Scene(fxmlLoader.load(), 450, 180);
+            FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("otherLabs.fxml"));
+            Stage stage = new Stage();
+            Scene scene = new Scene(loader.load(), 600, 600);
+            stage.setTitle("Other Labs");
+            stage.setScene(scene);
+
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.initOwner(btnOther.getScene().getWindow());
+
+            stage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        stage.setTitle("Edit");
-        stage.setScene(scene);
-        stage.initModality(Modality.WINDOW_MODAL);
-        stage.initOwner(btnAdd.getScene().getWindow());
-        stage.show();
-
     }
-
-    @FXML
-    void new_Alert(ActionEvent event) {
-
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Видалення");
-        alert.setContentText("Ви впевненні, що хочете видалити запис? ");
-
-        Optional<ButtonType> result = alert.showAndWait();
-
-        if (!result.isPresent()) {
-            label.setText("No selection!");
-        } else if (result.get() == ButtonType.OK) {
-            label.setText("Запис видалено!");
-        } else if (result.get() == ButtonType.CANCEL) {
-            label.setText("Відмінено!");
-        } else {
-            label.setText("-");
-        }
-
-
-    }
-
-
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle){
-
-        btnOther.setOnAction(event -> {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("otherLabs.fxml"));
-            Stage stage = new Stage();
-            Scene scene = null;
-            try {
-                scene = new Scene(fxmlLoader.load(),600,600);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            stage.setTitle("Other labs");
-            stage.setResizable(false);
-            stage.setScene(scene);
-            stage.show();
-        });
-    }
-
-
-
 
 }

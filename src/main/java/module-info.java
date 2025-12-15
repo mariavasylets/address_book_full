@@ -1,6 +1,7 @@
 module org.example.demo {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.media;
 
     requires net.synedra.validatorfx;
     requires java.desktop;

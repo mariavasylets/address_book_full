@@ -1,6 +1,8 @@
 package org.example.demo;
 
+import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -56,6 +58,8 @@ public class HelloController implements Initializable {
     @FXML
     private TextField txtSearch;
 
+    private ObservableList<Person> backupList;
+
     @FXML
     private Label label;
 
@@ -76,6 +80,8 @@ public class HelloController implements Initializable {
         columPhone.setCellValueFactory(new PropertyValueFactory<>("PHONE"));
 
         collectionAddreddBook.testData();
+        backupList = FXCollections.observableArrayList();
+        backupList.addAll(collectionAddreddBook.getPersonList());
         tableAddressBook.setItems(collectionAddreddBook.getPersonList());
 
         try {
@@ -126,6 +132,23 @@ public class HelloController implements Initializable {
                     collectionAddreddBook.delete(p);
                 }
                 break;
+        }
+    }
+
+    @FXML
+    void actionSearch(ActionEvent event) {
+        collectionAddreddBook.getPersonList().clear();
+
+        for (Person person : backupList) {
+
+            if (person.getPIB().toLowerCase()
+                    .contains(txtSearch.getText().toLowerCase())
+                    ||
+                    person.getPHONE().toLowerCase()
+                            .contains(txtSearch.getText().toLowerCase())
+            ) {
+                collectionAddreddBook.getPersonList().add(person);
+            }
         }
     }
 

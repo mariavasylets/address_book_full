@@ -2,79 +2,53 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.media.MediaView?>
 <?import javafx.geometry.Insets?>
-<?import javafx.geometry.Pos?>
 
+<?import javafx.scene.image.ImageView?>
 <AnchorPane xmlns="http://javafx.com/javafx/25"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.demo.OtherLabsController"
             prefWidth="600" prefHeight="600">
 
-   <VBox alignment="TOP_CENTER" spacing="15" prefWidth="600" prefHeight="600">
+   <VBox fx:id="scenePane" spacing="12">
       <padding>
-         <Insets top="20" bottom="20" left="20" right="20" />
+         <Insets top="20" right="20" bottom="20" left="20"/>
       </padding>
 
+      <DatePicker fx:id="myDatePicker"/>
+      <Button text="Get Date" onAction="#getDate"/>
+      <Label fx:id="dateLabel"/>
 
-      <TitledPane text="CheckBox">
-         <content>
-            <VBox spacing="5">
-               <padding><Insets top="10" bottom="10" left="10" right="10"/></padding>
+      <Separator/>
 
-               <Label text="Які два елементи правильні?" />
-               <CheckBox fx:id="chb1" text="1" />
-               <CheckBox fx:id="chb2" text="2" />
-               <CheckBox fx:id="chb3" text="3" />
-               <Button text="Перевірити" onAction="#checkBoxAnswer" />
-               <Label fx:id="lblCheckBoxAnswer" />
-            </VBox>
-         </content>
-      </TitledPane>
+      <ColorPicker fx:id="myColorPicker"/>
+      <Button text="Change Color" onAction="#changeColor"/>
 
-      <TitledPane text="ChoiceBox">
-         <content>
-            <VBox spacing="5">
-               <padding><Insets top="10" bottom="10" left="10" right="10"/></padding>
+<!--      <Separator/>-->
 
-               <Label text="Оберіть правильний варіант:"/>
-               <ChoiceBox fx:id="choiceBox" prefWidth="200"/>
-               <Button text="Вибрати" onAction="#choiceBoxAnswer"/>
-               <Label fx:id="lblChoiceAnswer"/>
-            </VBox>
-         </content>
-      </TitledPane>
+<!--      <Slider fx:id="mySlider" min="0" max="100" value="50"/>-->
+<!--      <Label fx:id="sliderLabel" text="50 балів"/>-->
 
-      <TitledPane text="ComboBox">
-         <content>
-            <VBox spacing="5">
-               <padding><Insets top="10" bottom="10" left="10" right="10"/></padding>
+<!--      <Separator/>-->
 
-               <Label text="Який контейнер розміщує елементи вертикально?"/>
-               <ComboBox fx:id="comboBox" prefWidth="200"/>
-               <Button text="Підтвердити" onAction="#comboBoxAnswer"/>
-               <Label fx:id="lblComboAnswer"/>
-            </VBox>
-         </content>
-      </TitledPane>
+<!--      <Button text="Вибрати зображення" onAction="#openFile"/>-->
+<!--      <ImageView fx:id="imageView" fitWidth="200" preserveRatio="true"/>-->
 
-      <TitledPane text="RadioButton">
-         <content>
-            <VBox spacing="5">
-               <padding><Insets top="10" bottom="10" left="10" right="10"/></padding>
 
-               <Label text="Де можна переглянути ієрархію елементів JavaFX?"/>
-               <RadioButton fx:id="rbLayout" text="Layout"/>
-               <RadioButton fx:id="rbCode" text="Code"/>
-               <RadioButton fx:id="rbHierarchy" text="Hierarchy"/>
-               <RadioButton fx:id="rbProperties" text="Properties"/>
+      <Separator/>
 
-               <Button text="Перевірити" onAction="#radioAnswer"/>
-               <Label fx:id="lblRadioAnswer"/>
-            </VBox>
-         </content>
-      </TitledPane>
+      <Button text="Вибрати відео" onAction="#openVideo"/>
+      <MediaView fx:id="mediaView" fitWidth="400"/>
 
-      <Button text="Готово" style="-fx-font-size: 16px;" onAction="#calculateTotalScore"/>
+      <HBox spacing="10">
+         <Button fx:id="playButton" text="Play" onAction="#playButton_method"/>
+         <Button fx:id="pauseButton" text="Pause" onAction="#pauseButton_method"/>
+         <Button fx:id="resetButton" text="Reset" onAction="#resetButton_method"/>
+      </HBox>
+      <Slider fx:id="volume" min="0" max="100" value="50"/>
+      <Label fx:id="volumeLabel" text="50% гучності"/>
+
 
    </VBox>
 
